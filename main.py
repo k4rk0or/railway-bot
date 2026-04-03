@@ -1,5 +1,10 @@
-import time
+from flask import Flask
 
-while True:
-    print("hello world")
-    time.sleep(5)
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "hello world"
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=3000)
